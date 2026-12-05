@@ -19,6 +19,9 @@ async function perguntarIA(pergunta) {
 
   const modelo = process.env.GEMINI_MODEL || "gemini-3.8-flash";
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`;
+  const generationConfig = /^gemini-(3|4)(\.|-)/.test(modelo)
+    ? { thinkingConfig: { thinkingLevel: "LOW" } }
+    : undefined;
 
   const resposta = await fetch(url, {
     method: "POST",
@@ -26,6 +29,7 @@ async function perguntarIA(pergunta) {
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: INSTRUCAO_SISTEMA }] },
       contents: [{ role: "user", parts: [{ text: pergunta }] }],
+      ...(generationConfig && { generationConfig }),
     }),
   });
 

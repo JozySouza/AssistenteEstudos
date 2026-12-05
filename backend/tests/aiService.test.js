@@ -24,13 +24,17 @@ describe("perguntarIA", () => {
     expect(url).toContain("gemini-3.8-flash");
     expect(url).not.toContain("chave-falsa");
     expect(opcoes.headers["x-goog-api-key"]).toBe("chave-falsa");
+    expect(JSON.parse(opcoes.body).generationConfig).toEqual({
+      thinkingConfig: { thinkingLevel: "LOW" },
+    });
   });
 
   it("respeita o modelo definido em GEMINI_MODEL", async () => {
-    process.env.GEMINI_MODEL = "outro-modelo";
+    process.env.GEMINI_MODEL = "gemini-2.5-flash";
     global.fetch.mockResolvedValue(respostaOk("ok"));
     await perguntarIA("Oi");
-    expect(global.fetch.mock.calls[0][0]).toContain("outro-modelo");
+    expect(global.fetch.mock.calls[0][0]).toContain("gemini-2.5-flash");
+    expect(JSON.parse(global.fetch.mock.calls[0][1].body).generationConfig).toBeUndefined();
   });
 
   it("falha sem chave de API", async () => {
