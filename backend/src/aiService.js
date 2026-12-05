@@ -47,7 +47,7 @@ async function perguntarIA(pergunta) {
     const mensagem = detalheErro
       ? `A IA retornou erro ${resposta.status}: ${detalheErro}`
       : `A IA retornou erro ${resposta.status}.`;
-    throw new ErroIA(mensagem);
+    throw new ErroIA(mensagem, resposta.status === 429 ? 429 : 502);
   }
 
   const dados = await resposta.json();

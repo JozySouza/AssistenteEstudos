@@ -49,9 +49,10 @@ describe("perguntarIA", () => {
       status: 429,
       json: async () => ({ error: { message: "Limite de requisições excedido." } }),
     });
-    await expect(perguntarIA("Oi")).rejects.toThrow(
-      "A IA retornou erro 429: Limite de requisições excedido.",
-    );
+    await expect(perguntarIA("Oi")).rejects.toMatchObject({
+      message: "A IA retornou erro 429: Limite de requisições excedido.",
+      status: 429,
+    });
   });
 
   it("falha quando a resposta vem vazia", async () => {

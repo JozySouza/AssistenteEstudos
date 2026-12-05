@@ -30,7 +30,7 @@ render.yaml                Configuração de deploy
 | GET    | `/saude`     | Verifica se a API está no ar. Retorna `{ "status": "ok", ... }`  |
 | POST   | `/perguntar` | Recebe `{ "pergunta": "..." }` e retorna `{ "resposta": "..." }` |
 
-Erros: `400` (pergunta vazia, inválida ou com mais de 500 caracteres) e `502` (falha ao consultar a IA).
+Erros: `400` (pergunta vazia, inválida ou com mais de 500 caracteres), `429` (cota da API do Gemini atingida) e `502` (falha ao consultar a IA).
 
 ## Rodando localmente
 

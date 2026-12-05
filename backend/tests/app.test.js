@@ -46,4 +46,14 @@ describe("POST /perguntar", () => {
     expect(res.status).toBe(502);
     expect(res.body.erro).toBeDefined();
   });
+
+  it("explica quando a cota do Gemini foi atingida", async () => {
+    jest.spyOn(console, "error").mockImplementation(() => {});
+    const erro = new Error("cota excedida");
+    erro.status = 429;
+    perguntarIA.mockRejectedValue(erro);
+    const res = await request(app).post("/perguntar").send({ pergunta: "Oi" });
+    expect(res.status).toBe(429);
+    expect(res.body.erro).toContain("cota da API do Gemini");
+  });
 });

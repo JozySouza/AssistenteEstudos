@@ -33,7 +33,12 @@ app.post("/perguntar", async (req, res) => {
     res.json({ resposta });
   } catch (erro) {
     console.error("Falha ao consultar a IA:", erro.message);
-    res.status(erro.status || 502).json({ erro: "Não foi possível obter a resposta da IA agora." });
+    const status = erro.status || 502;
+    const mensagem =
+      status === 429
+        ? "A cota da API do Gemini foi atingida. Verifique os limites e o faturamento da sua conta."
+        : "Não foi possível obter a resposta da IA agora.";
+    res.status(status).json({ erro: mensagem });
   }
 });
 
